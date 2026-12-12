@@ -1,0 +1,6 @@
+##########Verification Commands (on Router)
+Router# show ip interface brief
+
+##########Verification Commands (on Switch)
+Switch# show vlan
+Switch# show interfaces trunk
