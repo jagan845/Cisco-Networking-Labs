@@ -1,0 +1,41 @@
+Switch> enable
+Switch# configure terminal
+
+# VLAN CREATION
+
+Switch(config)# vlan 10
+Switch(config-vlan)# name SALES
+Switch(config-vlan)# exit
+Switch(config)# vlan 20
+Switch(config-vlan)# name it
+Switch(config-vlan)# exit
+witch(config)# vlan 30
+Switch(config-vlan)# name mrk
+Switch(config-vlan)# exit
+
+# ASSIGN ACCESS PORTS
+
+# VLAN 10 → Fa0/1 - Fa0/2
+Switch(config)# interface range fa0/1 - 2
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 10
+Switch(config-if-range)# exit
+# VLAN 20 → Fa0/3 - Fa0/4
+Switch(config)# interface range fa0/3 - 4
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 20
+Switch(config-if-range)# exit
+# VLAN 30 → Fa0/5 - Fa0/6
+Switch(config)# interface range fa0/5 - 6
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# switchport access vlan 30
+Switch(config-if-range)# exit
+
+# CONFIGURE TRUNK PORT (To Router)
+
+Switch(config)# interface fa0/7
+Switch(config-if)# switchport mode trunk
+Switch(config-if)# switchport trunk allowed vlan all
+Switch(config-if)# exit
+Switch(config)# end
+Switch# write
